@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-gab
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gabonmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-gab")
+  (:iri-base "https://itonami.cloud/ns/gabon-market-entry-compliance#")
+
+  (class :gabon-market-entry-compliance/MarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:gabon-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gabon-market-entry-compliance/entityId)
+    (:required [:gabon-market-entry-compliance/entityId :gabon-market-entry-compliance/legalName :gabon-market-entry-compliance/iso3166Code :gabon-market-entry-compliance/registrationDate :gabon-market-entry-compliance/complianceStatus :gabon-market-entry-compliance/rccmVerified :gabon-market-entry-compliance/catalogEntryId])
+    (:invariant "Every CultureCatalogEntry and StatuteRecord must have a non-null sourceUrl and retrievedAt; entries without a verified source are rejected.")
+    (:meaning "Invariant enforcer"))
+
+  (class :gabon-market-entry-compliance/StatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gabon-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gabon-market-entry-compliance/statuteId)
+    (:required [:gabon-market-entry-compliance/statuteId :gabon-market-entry-compliance/statuteTitle :gabon-market-entry-compliance/sourceUrl :gabon-market-entry-compliance/retrievedAt :gabon-market-entry-compliance/effectiveDate :gabon-market-entry-compliance/provenanceVerified :gabon-market-entry-compliance/entityId])
+    (:invariant "A CompliancePhase cannot transition to completedAt unless startedAt is set and isTerminal is false; terminal phases are immutable after comp")
+    (:meaning "State-machine validator"))
+
+  (class :gabon-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gabon-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gabon-market-entry-compliance/catalogEntryId)
+    (:required [:gabon-market-entry-compliance/catalogEntryId :gabon-market-entry-compliance/category :gabon-market-entry-compliance/nameLocal :gabon-market-entry-compliance/nameFrench :gabon-market-entry-compliance/sourceUrl :gabon-market-entry-compliance/retrievedAt :gabon-market-entry-compliance/summaryText])
+    (:invariant "All MarketEntryEntity records must carry iso3166Code equal to GAB; cross-country references are out of scope for this ontology.")
+    (:meaning "Taxonomy boundary"))
+
+  (class :gabon-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:gabon-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gabon-market-entry-compliance/phaseId)
+    (:required [:gabon-market-entry-compliance/phaseId :gabon-market-entry-compliance/phaseName :gabon-market-entry-compliance/startedAt :gabon-market-entry-compliance/completedAt :gabon-market-entry-compliance/isTerminal :gabon-market-entry-compliance/entityId])
+    (:invariant "AuditLedgerEntry records are append-only; once written, no property may be modified, and payloadHash must match the canonical serialization.")
+    (:meaning "Ledger integrity"))
+
+  (class :gabon-market-entry-compliance/GovernanceDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:gabon-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gabon-market-entry-compliance/directiveId)
+    (:required [:gabon-market-entry-compliance/directiveId :gabon-market-entry-compliance/directiveText :gabon-market-entry-compliance/severity :gabon-market-entry-compliance/issuedAt :gabon-market-entry-compliance/isActive :gabon-market-entry-compliance/statuteId])
+    (:invariant "A GovernanceDirective with isActive=false must not block any CompliancePhase transition; blocking directives are evaluated only when active.")
+    (:meaning "Policy enforcement"))
+
+  (class :gabon-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gabon-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :gabon-market-entry-compliance/ledgerEntryId)
+    (:required [:gabon-market-entry-compliance/ledgerEntryId :gabon-market-entry-compliance/eventType :gabon-market-entry-compliance/occurredAt :gabon-market-entry-compliance/actorId :gabon-market-entry-compliance/payloadHash :gabon-market-entry-compliance/directiveId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record in the audit ledger capturing a state change, verification event, or governance action."))
+
+  (relation :gabon-market-entry-compliance/entityHasCompliancePhase
+    (:from :gabon-market-entry-compliance/MarketEntryEntity)
+    (:to :gabon-market-entry-compliance/CompliancePhase)
+    (:foreign-key :gabon-market-entry-compliance/entityId))
+
+  (relation :gabon-market-entry-compliance/entitySubjectToStatute
+    (:from :gabon-market-entry-compliance/MarketEntryEntity)
+    (:to :gabon-market-entry-compliance/StatuteRecord)
+    (:foreign-key :gabon-market-entry-compliance/entityId))
+
+  (relation :gabon-market-entry-compliance/statuteGovernsDirective
+    (:from :gabon-market-entry-compliance/StatuteRecord)
+    (:to :gabon-market-entry-compliance/GovernanceDirective)
+    (:foreign-key :gabon-market-entry-compliance/statuteId))
+
+  (relation :gabon-market-entry-compliance/directiveTriggersLedgerEntry
+    (:from :gabon-market-entry-compliance/GovernanceDirective)
+    (:to :gabon-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :gabon-market-entry-compliance/directiveId))
+
+  (relation :gabon-market-entry-compliance/catalogEntryBelongsToCountry
+    (:from :gabon-market-entry-compliance/CultureCatalogEntry)
+    (:to :gabon-market-entry-compliance/MarketEntryEntity)
+    (:foreign-key :gabon-market-entry-compliance/catalogEntryId))
+
+  (action :gabon-market-entry-compliance/register-market-entry-entity
+    (:target :gabon-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry entity record with initial compliance status set to pending and logs the registration event to the audit ledger."))
+
+  (action :gabon-market-entry-compliance/verify-rccm-status
+    (:target :gabon-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the rccmVerified flag to true on an entity after confirming its Registre du Commerce et du Crédit Mobilier against the official source."))
+
+  (action :gabon-market-entry-compliance/advance-compliance-phase
+    (:target :gabon-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a compliance phase from active to completed and records the transition timestamp, triggering the next phase if applicable."))
+
+  (action :gabon-market-entry-compliance/issue-governance-directive
+    (:target :gabon-market-entry-compliance/GovernanceDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new governance directive linked to a statute record, setting its severity and activation state."))
+
+  (action :gabon-market-entry-compliance/record-culture-catalog-entry
+    (:target :gabon-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new entry to the Gabonese regional-culture catalog, requiring a source URL and retrievedAt timestamp to satisfy provenance discipline."))
+
+)
