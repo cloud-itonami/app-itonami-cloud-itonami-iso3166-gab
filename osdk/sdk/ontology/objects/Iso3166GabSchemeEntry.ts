@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryEntity } from './MarketEntryEntity.js';
+import type { Iso3166GabConceptNode } from './Iso3166GabConceptNode.js';
+import type { Iso3166GabReceipt } from './Iso3166GabReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CultureCatalogEntry {
+export namespace Iso3166GabSchemeEntry {
   export type PropertyKeys =
-    | 'catalogEntryId'
-    | 'category'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nameFrench'
-    | 'nameLocal'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'summaryText'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedEntities: MarketEntryEntity.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166GabConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166GabReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly catalogEntryId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace CultureCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'NameFrench'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nameFrench: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NameLocal'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nameLocal: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'RevisionLabel'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'SchemeCode'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SummaryText'
+     *   display name: 'SchemeEntryId'
      */
-    readonly summaryText: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace CultureCatalogEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CultureCatalogEntry, CultureCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GabSchemeEntry, Iso3166GabSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureCatalogEntry.Props = keyof CultureCatalogEntry.Props,
-  > = $Osdk.Instance<CultureCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166GabSchemeEntry.Props = keyof Iso3166GabSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166GabSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureCatalogEntry.Props = keyof CultureCatalogEntry.Props,
+    K extends keyof Iso3166GabSchemeEntry.Props = keyof Iso3166GabSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CultureCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166GabSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CultureCatalogEntry';
-  primaryKeyApiName: 'catalogEntryId';
+  apiName: 'Iso3166GabSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CultureCatalogEntry.ObjectSet;
-    props: CultureCatalogEntry.Props;
-    linksType: CultureCatalogEntry.Links;
-    strictProps: CultureCatalogEntry.StrictProps;
-    requiredProps: 'catalogEntryId';
-    apiName: 'CultureCatalogEntry';
-    description: 'A single entry in the Gabonese regional-culture catalog covering national dishes, protected products, beverages, crafts, festivals, or heritage sites.';
-    displayName: 'Culture Catalog Entry';
+    objectSet: Iso3166GabSchemeEntry.ObjectSet;
+    props: Iso3166GabSchemeEntry.Props;
+    linksType: Iso3166GabSchemeEntry.Links;
+    strictProps: Iso3166GabSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166GabSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-GAB).';
+    displayName: 'ISO3166-GAB Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedEntities: $ObjectMetadata.Link<MarketEntryEntity, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166GabConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166GabReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'catalogEntryId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalParentScheme'
        */
-      catalogEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NameFrench'
+       *   display name: 'OntologyVerificationState'
        */
-      nameFrench: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NameLocal'
+       *   display name: 'RepositoryAnchorId'
        */
-      nameLocal: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'RevisionLabel'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'SchemeCode'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SummaryText'
+       *   display name: 'SchemeEntryId'
        */
-      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface CultureCatalogEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CultureCatalogEntry';
+    rid: 'ri.Iso3166GabSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'catalogEntryId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CultureCatalogEntry = {
+export const Iso3166GabSchemeEntry = {
   type: 'object',
-  apiName: 'CultureCatalogEntry',
+  apiName: 'Iso3166GabSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'catalogEntryId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CultureCatalogEntry',
+    rid: 'ri.Iso3166GabSchemeEntry',
   },
-} satisfies CultureCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as CultureCatalogEntry;
+} satisfies Iso3166GabSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166GabSchemeEntry;

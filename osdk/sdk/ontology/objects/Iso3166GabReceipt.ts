@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryEntity } from './MarketEntryEntity.js';
+import type { Iso3166GabSchemeEntry } from './Iso3166GabSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CompliancePhase {
+export namespace Iso3166GabReceipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTerminal'
-    | 'phaseId'
-    | 'phaseName'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly entity: $SingleLinkAccessor<MarketEntryEntity>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166GabSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace CompliancePhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace CompliancePhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsTerminal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isTerminal: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RootCid'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace CompliancePhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CompliancePhase, CompliancePhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GabReceipt, Iso3166GabReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CompliancePhase.Props = keyof CompliancePhase.Props,
-  > = $Osdk.Instance<CompliancePhase, OPTIONS, K>;
+    K extends keyof Iso3166GabReceipt.Props = keyof Iso3166GabReceipt.Props,
+  > = $Osdk.Instance<Iso3166GabReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CompliancePhase.Props = keyof CompliancePhase.Props,
+    K extends keyof Iso3166GabReceipt.Props = keyof Iso3166GabReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CompliancePhase extends $ObjectTypeDefinition {
+export interface Iso3166GabReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CompliancePhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Iso3166GabReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CompliancePhase.ObjectSet;
-    props: CompliancePhase.Props;
-    linksType: CompliancePhase.Links;
-    strictProps: CompliancePhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'CompliancePhase';
-    description: 'A discrete phase in the market-entry compliance lifecycle, such as filing, review, verification, or approval.';
-    displayName: 'Compliance Phase';
+    objectSet: Iso3166GabReceipt.ObjectSet;
+    props: Iso3166GabReceipt.Props;
+    linksType: Iso3166GabReceipt.Links;
+    strictProps: Iso3166GabReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166GabReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-GAB.';
+    displayName: 'ISO3166-GAB Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface CompliancePhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      entity: $ObjectMetadata.Link<MarketEntryEntity, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166GabSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface CompliancePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface CompliancePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTerminal'
+       *   display name: 'OntologyVerificationState'
        */
-      isTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ReceiptId'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RootCid'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface CompliancePhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CompliancePhase';
+    rid: 'ri.Iso3166GabReceipt';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CompliancePhase = {
+export const Iso3166GabReceipt = {
   type: 'object',
-  apiName: 'CompliancePhase',
+  apiName: 'Iso3166GabReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CompliancePhase',
+    rid: 'ri.Iso3166GabReceipt',
   },
-} satisfies CompliancePhase & { internalDoNotUseMetadata: { rid: string } } as CompliancePhase;
+} satisfies Iso3166GabReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166GabReceipt;
